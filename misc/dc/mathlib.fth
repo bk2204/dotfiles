@@ -86,51 +86,52 @@
         0 0 0 0 0 0 0 0
     { x b s r p a q i v }
 
-    x 0 <=
+    0 x >
     if
         1 #10 scale @ pow - 1 f/
-    else
-        base @ to b
-        #10 base !
-        scale @ dup to s
-        6 + scale !
-
-        2 to p
-
-        begin
-            x 2 < 0=
-        while
-            p 2 * to p
-            x sqrt to x
-        repeat
-
-        begin
-            x 0.5 > 0=
-        while
-            p 2 * to p
-            x sqrt to x
-        repeat
-
-        x 1 - x 1 + f/
-        dup to r to a
-        a dup * to q
-        1 to v
-
-        3 to i
-        begin
-            v
-        while
-            a q * to a
-            a i f/ to v
-            r v + to r
-            i 2 + to i
-        repeat
-
-        r p * to r
-        s scale !
-        b base !
-        r 1 f/
+        exit
     then
+
+    base @ to b
+    #10 base !
+    scale @ dup to s
+    6 + scale !
+
+    2 to p
+
+    begin
+        x 2 < 0=
+    while
+        p 2 * to p
+        x sqrt to x
+    repeat
+
+    begin
+        x 0.5 > 0=
+    while
+        p 2 * to p
+        x sqrt to x
+    repeat
+
+    x 1 - x 1 + f/
+    dup to r to a
+    a dup * to q
+    1 to v
+
+    3 to i
+    begin
+        v
+    while
+        a q * to a
+        a i f/ to v
+        r v + to r
+        i 2 + to i
+    repeat
+
+    r p * to r
+    s scale !
+    b base !
+    r 1 f/
 ;
 
 : s

@@ -47,6 +47,12 @@ describe :dct_dc do
       expect(@dir.stream(['bin/dct-dc'], "0k 123 .789/p")).to eq "155\n"
     end
 
+    it 'computes correctly with the math library' do
+      # The exponent to base 2 of the conjectured number of atoms in the Universe.
+      expect(@dir.stream(['bin/dct-dc', '-l'], "10k 10 80^ llx f")).to eq "184.2068074395\n"
+      expect(@dir.stream(['bin/dct-dc', '-l'], "10k 10 80^ llxp 2 llxp/p")).to eq "184.2068074395\n.6931471805\n265.7542476139\n"
+    end
+
     it "processes simple Forth functions correctly" do
       mathlib = @dir.stream(['bin/dct-dc', "--compile", ".local/share/dct-dc/math/example.fth"], "")
 
