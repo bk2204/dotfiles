@@ -13,6 +13,10 @@ HOST_OS="$(uname -s)"
 if [ -n "$CODESPACE_NAME" ]
 then
     set_sock localhost
+    if command -v dct-cs >/dev/null 2>/dev/null && dct-cs ssh-port is-mounted "$CODESPACE_NAME"
+    then
+        exec dct-cs ssh "$CODESPACE_NAME" "cd \"$CWD\" && env HOST_OS=\"$HOST_OS\" nvim $(git rev-parse --sq-quote "$@")"
+    fi
     exec lawn proxy -- gh cs ssh -c "$CODESPACE_NAME" -- -A -oIdentityAgent='$SSH_AUTH_SOCK' "cd \"$CWD\" && env HOST_OS=\"$HOST_OS\" nvim $(git rev-parse --sq-quote "$@")"
 fi
 
