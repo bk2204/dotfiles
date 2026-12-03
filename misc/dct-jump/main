@@ -56,6 +56,10 @@ DCTJump.configure do |c|
     c.edit("+Notes #{m[0][1]}")
   end
 
+  c.on('dbug', /(.*)/) do |m|
+    c.open("https://bugs.debian.org/#{uri_encode(m[0][1])}")
+  end
+
   c.data[:repos] = {
     'lfs' => 'git-lfs/git-lfs',
     'git' => 'git/git',

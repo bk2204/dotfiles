@@ -65,6 +65,14 @@
     dest: '{{ checkouts_dir }}/dotfiles-private'
     version: '{{ branch }}'
   when: private_dotfiles
+- name: Enable dotfiles-private
+  file:
+    src: ../dotfiles-private/rules-overlay.mk
+    dest: '{{ checkouts_dir }}/dotfiles/rules-overlay.mk'
+    owner: '{{ ansible_facts["user_id"] }}'
+    group: '{{ group }}'
+    state: link
+  when: private_dotfiles
 - name: Re-deploy dotfiles with make
   shell: 'make install'
   args:
