@@ -12,6 +12,7 @@
     group: '{{ ansible_facts["user_id"] }}'
     dotfiles_config: 'config/config-dev.yaml'
     private_dotfiles: true
+    private_dotfiles_remote: ssh://git@git.crustytoothpaste.net/bmc/dotfiles-private.git
     install_github_hostkeys: true
   tasks:
     - name: Include tasks

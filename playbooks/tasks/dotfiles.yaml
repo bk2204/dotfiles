@@ -60,7 +60,7 @@
 # to set VerifyHostKeyDNS for us.
 - name: Clone dotfiles-private
   git:
-    repo: ssh://git@git.crustytoothpaste.net/bmc/dotfiles-private.git
+    repo: '{{ private_dotfiles_remote }}'
     remote: def
     dest: '{{ checkouts_dir }}/dotfiles-private'
     version: '{{ branch }}'
