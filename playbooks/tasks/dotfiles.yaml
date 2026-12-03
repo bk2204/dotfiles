@@ -5,6 +5,24 @@
     state: directory
     owner: '{{ ansible_facts["user_id"] }}'
     group: '{{ group }}'
+- name: Create .ssh
+  file:
+    path: '{{ ansible_facts["user_dir"] }}/.ssh'
+    state: directory
+    owner: '{{ ansible_facts["user_id"] }}'
+    group: '{{ group }}'
+    mode: '0700'
+# We need to do this because we can set an insteadof configuration that
+# converts the HTTP config below to SSH, so not performing this operation can
+# result in failure of that step on an already boostrapped system.
+- name: Check for github.com host keys
+  command: ssh-keygen -F github.com
+  register: github_ssh_keygen
+  ignore_errors: true
+  when: install_github_hostkeys
+- name: Add github.com to $HOME/.ssh/known_hosts
+  shell: "curl -L https://api.github.com/meta | jq -r '.ssh_keys | .[]' | sed 's/^/github.com /' >>$HOME/.ssh/known_hosts"
+  when: install_github_hostkeys and github_ssh_keygen.rc != 0
 - name: Clone dotfiles
   git:
     repo: https://github.com/bk2204/dotfiles.git
