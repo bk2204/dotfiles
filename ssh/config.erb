@@ -29,30 +29,27 @@ algos = {
     key: :kex,
     # Pick hybrid key exchanges first, and prefer the SHA-512-based versions
     # first since that better matches the security strength.  Then choose
-    # Curve25519, which is less likely to be incorrectly implemented, and then
-    # ECDH in strength order.
+    # elliptic curves in strength order provided they're at least 384 bits long,
+    # and finally Curve25519 as a fallback, with the standardized version first.
     allowed: %w[
       sntrup761x25519-sha512
       sntrup761x25519-sha512@openssh.com
       mlkem768x25519-sha256
-      curve25519-sha256
-      curve25519-sha256@libssh.org
       ecdh-sha2-nistp521
       ecdh-sha2-nistp384
-      ecdh-sha2-nistp256
+      curve25519-sha256
+      curve25519-sha256@libssh.org
     ],
   },
   "HostKeyAlgorithms" => {
     key: :"key-sig",
-    # Pick Ed25519 with security key, then without security key, and then RSA,
-    # and finally ECDSA, since ECDSA can accidentally leak the private key if
-    # incorrectly implemented.  Prefer certificates since they make key rotation
-    # easier.
+    # Pick hybrid algorithms, then RSA with SHA-2, and then ECDSA of at least
+    # 384 bits, since ECDSA can accidentally leak the private key if incorrectly
+    # implemented.  Finally, choose Ed25519 as a fallback.  Prefer certificates
+    # since they make key rotation easier.
     allowed: %w[
-      sk-ssh-ed25519-cert-v01@openssh.com
-      sk-ssh-ed25519@openssh.com
-      ssh-ed25519-cert-v01@openssh.com
-      ssh-ed25519
+      ssh-mldsa44-ed25519-cert
+      ssh-mldsa44-ed25519
       rsa-sha2-512-cert-v01@openssh.com
       rsa-sha2-512
       rsa-sha2-256-cert-v01@openssh.com
@@ -61,8 +58,8 @@ algos = {
       ecdsa-sha2-nistp521
       ecdsa-sha2-nistp384-cert-v01@openssh.com
       ecdsa-sha2-nistp384
-      ecdsa-sha2-nistp256-cert-v01@openssh.com
-      ecdsa-sha2-nistp256
+      ssh-ed25519-cert-v01@openssh.com
+      ssh-ed25519
     ],
   }
 }
