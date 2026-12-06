@@ -1,0 +1,1 @@
+.config/mutt/config.d/crypto-local type=file mode=0600 src=mutt/config-gen/crypto-local.gen

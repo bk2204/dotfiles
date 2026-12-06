@@ -12,6 +12,14 @@ git:
     sign-commits: openpgp
 gui:
     desktop: kde
+tls:
+    software:
+        mutt:
+            impl: gnutls
+    impl:
+        gnutls:
+            default:
+                ciphers: SECURE192:-VERS-ALL:+VERS-TLS1.3
 fonts:
     monospace:
         default:

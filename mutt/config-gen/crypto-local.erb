@@ -1,0 +1,8 @@
+% case @data.dig("tls", "software","mutt", "impl")
+% when "gnutls"
+%   block = @data.dig("tls", "impl", "gnutls")
+%   ciphers = block&.dig("mutt", "ciphers") || block&.dig("default", "ciphers")
+%   if ciphers
+set ssl_ciphers=<%= ciphers %>
+%   end
+% end
