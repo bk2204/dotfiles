@@ -14,6 +14,9 @@
       - /usr/local/etc/sudoers
     # If true, sudo will require a password; if false, it will not.
     sudo_with_password: false
+    # If true, the user will be added to the adm group so they can read logs as
+    # an unprivileged user.
+    add_adm_group: '{{ ansible_facts["distribution"] in ["Debian", "Ubuntu"] }}'
   tasks:
     - name: Find zsh location
       shell: command -v zsh
@@ -29,7 +32,9 @@
       user:
         name: '{{ user }}'
         comment: brian m. carlson
-        groups: '{{ sudo_group }}'
+        groups:
+          - '{{ sudo_group }}'
+          - '{{ add_adm_group | ternary("adm","") }}'
         append: true
         shell: '{{ zsh_command.stdout }}'
         state: present
